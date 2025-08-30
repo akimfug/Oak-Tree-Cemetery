@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+# HistoryDates - Company Management App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Описание
 
-## Available Scripts
+Приложение для управления информацией о компаниях с использованием React, TypeScript, MobX и SASS.
 
-In the project directory, you can run:
+## Архитектура MobX Store
 
-### `npm start`
+### 🏗️ Структура Store'ов
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Приложение использует **модульную архитектуру** с отдельными store'ами для каждой бизнес-сущности:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+#### 1. **OrganizationStore** (`src/store/OrganizationStore.ts`)
+Управляет организациями (основная сущность):
+- `organizations` - список организаций
+- `selectedOrganization` - текущая открытая организация
+- **Методы**: `fetchOrganizations()`, `fetchOrganizationById()`, `updateOrganization()`, `deleteOrganization()`, `addPhoto()`
 
-### `npm test`
+#### 2. **ContractorStore** (`src/store/ContractorStore.ts`)
+Управляет подрядчиками:
+- `contractors` - список подрядчиков  
+- `selectedContractor` - текущий подрядчик
+- **Методы**: `fetchContractors()`, `updateContractor()`, `deleteContractor()`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+#### 3. **ClientStore** (`src/store/ClientStore.ts`)
+Управляет клиентами:
+- `clients` - список клиентов
+- `selectedClient` - текущий клиент
+- **Методы**: `fetchClients()`, `updateClient()`, `deleteClient()`, `addServiceHistory()`
 
-### `npm run build`
+#### 4. **UIStore** (`src/store/UIStore.ts`)
+Управляет интерфейсным состоянием:
+- `modals` - состояние модальных окон
+- `activeTab` - активная вкладка
+- `isSidebarCollapsed` - состояние сайдбара
+- `notifications` - уведомления/ошибки
+- `uiLoading` - состояние загрузки UI элементов
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#### 5. **RootStore** (`src/store/RootStore.ts`)
+Объединяет все store'ы и предоставляет методы для управления всем приложением.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 📊 Что отслеживается в Store'ах
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Бизнес-данные:**
+- CRUD операции для каждой сущности
+- Состояние загрузки и ошибки
+- Выбранные элементы
 
-### `npm run eject`
+**UI состояние:**
+- Модальные окна (редактирование, удаление, создание)
+- Активные вкладки
+- Состояние сайдбара
+- Уведомления и ошибки
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 🎯 Что остается локально (useState)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Состояния, которые нужны только в одном компоненте:
+- Открыта/закрыта форма редактирования конкретного блока
+- Временные поля ввода
+- Состояние загрузки конкретной кнопки
+- Сворачивание/разворачивание секций в CompanyCard
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 🔄 Реактивность
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Все компоненты обернуты в `observer()`, что обеспечивает автоматическое обновление UI при изменении состояния в store'ах.
 
-## Learn More
+## Компоненты
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### CompanyCard
+Основной компонент для отображения информации об организации:
+- Использует `OrganizationStore` для данных
+- Использует `UIStore` для модальных окон
+- Локальное состояние для сворачивания секций
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Технологии
 
-### Code Splitting
+- React 18.2.0
+- TypeScript 4.9.5
+- MobX 6.13.7
+- mobx-react 9.1.0
+- SASS
+- React Scripts 5.0.1
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Установка и запуск
 
-### Analyzing the Bundle Size
+```bash
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Приложение будет доступно по адресу http://localhost:3000
 
-### Making a Progressive Web App
+## Доступные скрипты
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `npm start` - запуск в режиме разработки
+- `npm run build` - сборка для продакшена
+- `npm test` - запуск тестов

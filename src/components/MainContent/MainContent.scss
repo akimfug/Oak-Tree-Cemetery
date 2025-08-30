@@ -1,0 +1,12 @@
+.main-content {
+  position: relative;
+  flex: 1;
+  padding: 16px 16vw 0px 16vw;
+  gap: 202px;
+  background-color: #F7F7F7;
+  
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

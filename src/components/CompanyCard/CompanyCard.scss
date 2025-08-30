@@ -1,0 +1,169 @@
+.company-card {
+  background: transparent;
+  border-radius: 8px;
+  overflow: visible;
+  
+  &__header {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    padding: 16px 0px;
+    position: relative;
+  }
+  
+  &__navigation {
+    cursor: pointer;
+    color: #6c757d;
+    
+    &:hover {
+      color: #495057;
+    }
+  }
+  
+  &__title {
+    flex: 1;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 0;
+    color: #313131;
+    margin-left: 0;
+  }
+  
+  &__actions {
+    display: flex;
+    gap: 12px;
+    margin-right: 8px;
+    
+    &_icon {
+      cursor: pointer;
+      color: #6c757d; 
+      width: 32px;
+      height: 32px;
+      &_trash {
+        color: #D72323;
+      }
+      &:hover {
+        background-color: #efefef;
+        border-radius: 20px;
+      }
+    }
+    
+  }
+  
+  &__content {
+    margin-top: 36px;
+  }
+  
+  &__section {
+    margin-bottom: 16px;
+    &_button {
+      text-decoration: none;
+      color: #3B3B3B;
+    }
+  }
+
+  &__section--card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.123);
+    border: 1px solid #EEF0F2;
+    padding: 32px 16px 32px 24px;
+    transition: all 0.3s ease;
+    
+    &.company-card__section--collapsed {
+      padding: 16px 16px 16px 24px;
+    }
+  }
+  
+  &__section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  
+  &__section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: #212529;
+  }
+  
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  &__detail-row {
+    display: flex;
+    gap: 16px;
+  }
+  
+  &__detail-label {
+    min-width: 140px;
+    color: #6c757d;
+    font-size: 14px;
+  }
+  
+  &__detail-value {
+    color: #212529;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  &__photos {
+    display: flex;
+    position: relative;
+    gap: 16px;
+  }
+  
+  &__img {
+    width: 160px;
+    height: 120px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+  }
+
+  &__photo {
+    position: relative;
+    
+    &_trash {
+      background-color: #3B3B3B;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: #fff;
+      &:hover {
+        background-color: #888888;
+      }
+    }
+  }
+
+  &__chevron-icon {
+    cursor: pointer;
+    color: #6c757d;
+    position: absolute;
+    left: -64px;
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      background-color: #efefef;
+      border-radius: 20px;
+    }
+  }
+  
+  &__section--collapsed &__chevron-icon {
+    transform: rotate(-90deg);
+  }
+}

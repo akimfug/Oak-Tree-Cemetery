@@ -1,0 +1,152 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 30px;
+}
+
+.modal-content {
+  padding: 24px 48px;
+  width: 360px;
+  height: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.123);
+  overflow-y: auto;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  text-align: center;
+
+}
+
+.modal-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600; 
+  color: #313131;
+  margin: 0;
+}
+
+.modal-subtitle {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 40; 
+  color: #313131;
+  margin-top: 24px;
+}
+
+
+.form-group {
+  margin-top: 24px; 
+}
+
+.form-control {
+  box-sizing: border-box;
+  width: 100%;
+  font-weight: 500;
+  padding: 12px 0px 12px 16px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px; 
+  font-size: 16px; 
+  color: #313131; 
+  background-color: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075); 
+
+  &:focus {
+    outline: none;
+    border-color: #6D4AFF;
+    box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.1); 
+  }
+
+  &::placeholder {
+    color: #9CA3AF;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px; 
+  padding: 16px 0px; 
+  margin-top: 16px; 
+
+  &-item {
+    flex: 1;
+    text-decoration: none;
+    margin: 2px 0px;
+    font-weight: 600;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+    border: 2px solid #E5E7EB;
+    background-color: #fff;
+    &:hover {
+      border-color: #626262;
+      color: #6D4AFF; 
+    }
+
+    &--active {
+      background-color: #3B3B3B;
+      color: #ffffff; 
+      border-color: #3B3B3B;
+    }
+
+    &:active {
+      border-color: #6D4AFF;
+    }
+  }
+  
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .modal-content {
+    margin: 20px;
+    max-height: calc(100vh - 40px);
+  }
+
+  .modal-header {
+    padding: 20px 20px 0 20px;
+  }
+
+  .modal-body {
+    padding: 0 20px 20px 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+    
+    button {
+      width: 100%;
+    }
+  }
+}
